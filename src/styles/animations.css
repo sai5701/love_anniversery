@@ -1,0 +1,119 @@
+@keyframes floatUpSlow {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.85) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.7;
+  }
+  50% {
+    transform: translate3d(14px, -45vh, 0) scale(1) rotate(8deg);
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(-12px, -95vh, 0) scale(0.9) rotate(-10deg);
+    opacity: 0;
+  }
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.78;
+  }
+  50% {
+    transform: translate3d(26px, 46vh, 0) rotate(130deg);
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(-18px, 105vh, 0) rotate(260deg);
+    opacity: 0;
+  }
+}
+
+@keyframes twinkleStar {
+  0%, 100% {
+    transform: scale(0.75);
+    opacity: 0.22;
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 0.92;
+  }
+}
+
+@keyframes touchSymbolRise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.55) rotate(-8deg);
+    opacity: 0;
+  }
+  14% {
+    transform: translate3d(calc(var(--sway-x, 12px) * 0.2), -20px, 0) scale(1.18) rotate(6deg);
+    opacity: 1;
+  }
+  55% {
+    transform: translate3d(var(--sway-x, 12px), -88px, 0) scale(1) rotate(-6deg);
+    opacity: 0.92;
+  }
+  100% {
+    transform: translate3d(calc(var(--sway-x, 12px) * -0.5), -168px, 0) scale(0.72) rotate(10deg);
+    opacity: 0;
+  }
+}
+
+@keyframes heartPulseSoft {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.07);
+  }
+}
+
+@keyframes shimmerGlow {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes equalizerBar {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes drawHeartPath {
+  0% {
+    stroke-dashoffset: 520;
+    opacity: 0.2;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
