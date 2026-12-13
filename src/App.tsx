@@ -21,6 +21,7 @@ function getInitialTheme(): 'light' | 'dark' {
 
 export default function App() {
   const [showLoading, setShowLoading] = useState(true);
+  const [isVerified, setIsVerified] = useState(false);
   const [theme, setTheme] = useState<'light' | 'dark'>(getInitialTheme);
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [showHeader, setShowHeader] = useState(false);
@@ -60,8 +61,8 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [lightboxMemory]);
 
-  const handleLoadingComplete = useCallback(() => {
-    setShowLoading(false);
+  const handleVerified = useCallback(() => {
+    setIsVerified(true);
     const audio = audioRef.current;
     if (audio) {
       audio.volume = 0.75;
@@ -69,6 +70,10 @@ export default function App() {
         // User can manually start playback via the Music button
       });
     }
+  }, []);
+
+  const handleLoadingComplete = useCallback(() => {
+    setShowLoading(false);
   }, []);
 
   const toggleMusic = useCallback(() => {
@@ -101,11 +106,15 @@ export default function App() {
         onPause={() => setIsPlaying(false)}
         onEnded={() => setIsPlaying(false)}
       />
-      <FloatingHearts />
+      {isVerified && <FloatingHearts />}
 
       <AnimatePresence mode="wait">
         {showLoading && (
-          <LoadingScreen key="loading-screen" onComplete={handleLoadingComplete} />
+          <LoadingScreen
+            key="loading-screen"
+            onVerified={handleVerified}
+            onComplete={handleLoadingComplete}
+          />
         )}
       </AnimatePresence>
 

@@ -42,8 +42,8 @@ export const anniversaryConfig: AnniversaryConfig = {
 
   coverImage: '/assets/aistudio/image_f9989fa3.png',
   coverImageAlt: 'Couple holding hands in front of tall wooden doors in warm evening light',
-  heroScript: 'Forever Starts With Us',
-  heroHeading: 'Happy Anniversary, Nana',
+  heroScript: 'Forever Starts With You',
+  heroHeading: 'Happy Anniversary Nana',
   heroMessage: '',
 
   memoriesSectionScript: 'Our Little Chapters',

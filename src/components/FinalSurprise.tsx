@@ -98,14 +98,14 @@ export function FinalSurprise() {
                 {anniversaryConfig.finalMessage}
               </motion.p>
 
-              <motion.p
+              {/* <motion.p
                 className="surprise-signature"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.75, delay: 0.75 }}
               >
                 Forever &amp; Always, {anniversaryConfig.initials}
-              </motion.p>
+              </motion.p> */}
             </motion.div>
           )}
         </AnimatePresence>
